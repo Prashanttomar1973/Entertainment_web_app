@@ -1,0 +1,59 @@
+   /* Custom scrollbar for horizontal scroll containers */
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bookmark-icon {
+      fill: transparent;
+      stroke: white;
+      stroke-width: 1.5;
+      transition: fill 0.3s ease, stroke 0.3s ease;
+      cursor: pointer;
+    }
+    .bookmark-icon.bookmarked {
+      fill: white;
+      stroke: #00000066;
+    }
+
+    .nav-icon:hover {
+      fill: white !important;
+    }
+
+    .nav-icon.active {
+      fill: white !important;
+    }
+
+    .truncate-ellipsis {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;  
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Modal styles */
+    .modal {
+      transition: opacity 0.3s ease;
+    }
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }

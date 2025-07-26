@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entertainment Web App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../CSS/style1.css" />
+  
+</head>
+<body class="bg-[#10141E] text-white font-sans selection:bg-[#5A698F] selection:text-white min-h-screen flex">
+  <!-- Side navigation -->
+  <nav class="w-20 bg-[#161D2F] flex flex-col justify-between items-center py-6 fixed top-0 bottom-0 left-0 z-30">
+    <div class="flex flex-col space-y-8 w-full items-center">
+      <button aria-label="Home" id="nav-home" class="nav-button w-full flex justify-center" title="Home">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="#5A698F">
+          <path d="M10 2L2 10h3v8h4v-6h2v6h4v-8h3z"/>
+        </svg>
+      </button>
+      <button aria-label="Movies" id="nav-movies" class="nav-button w-full flex justify-center" title="Movies">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#5A698F" viewBox="0 0 20 20">
+          <path d="M3 4h14v12H3z" stroke="#5A698F" stroke-width="2" fill="none" />
+          <path d="M3 7h14" stroke="#5A698F" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button aria-label="TV Series" id="nav-tv" class="nav-button w-full flex justify-center" title="TV Series">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#5A698F" viewBox="0 0 20 20">
+          <rect x="3" y="5" width="14" height="10" stroke="#5A698F" stroke-width="2" fill="none" rx="2" ry="2"/>
+          <circle cx="6" cy="12" r="1.5" fill="#5A698F" />
+        </svg>
+      </button>
+      <button aria-label="Bookmarks" id="nav-bookmarks" class="nav-button w-full flex justify-center" title="Bookmarks">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="20" fill="#5A698F" viewBox="0 0 17 20">
+          <path d="M3.5 0h10a1.5 1.5 0 011.5 1.5v17l-8-5-8 5v-17A1.5 1.5 0 013.5 0z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="flex flex-col items-center space-y-4">
+      <button id="auth-button" class="w-12 h-12 rounded-full border-2 border-[#5A698F] overflow-hidden cursor-pointer" title="User Profile">
+        <img id="auth-avatar" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d982eb8c-6afd-42e4-ac1c-3c5981a6571f.png" alt="User profile avatar" class="w-full h-full object-cover" />
+      </button>
+      <button id="logout-button" class="hidden nav-button w-full flex justify-center" title="Logout">
+        <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#5A698F" viewBox="0 0 20 20">
+          <path d="M10 0a10 10 0 00-10 10 10 10 0 0010 10 10 10 0 0010-10A10 10 0 0010 0zm5 14l-1.414-1.414L11 13.586V10h-2v3.586l-2.586-1L5 14l5-3 5 3z"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal modal-hidden fixed inset-0 bg-[#10141E] bg-opacity-80 flex items-center justify-center z-40">
+    <div class="bg-[#161D2F] p-8 rounded-xl w-full max-w-md">
+      <h2 class="text-2xl font-semibold mb-6">Login</h2>
+      <div class="space-y-4">
+        <input 
+          type="text" 
+          id="username-input" 
+          placeholder="Username" 
+          class="w-full bg-[#10141E] rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#5A698F]" 
+          autocomplete="username"
+        />
+        <input 
+          type="password" 
+          id="password-input" 
+          placeholder="Password" 
+          class="w-full bg-[#10141E] rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-[#5A698F]" 
+          autocomplete="current-password"
+        />
+        <div class="flex justify-between">
+          <button id="login-submit" class="bg-[#5A698F] hover:bg-[#6b7db3] text-white py-2 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-white">
+            Login
+          </button>
+          <button id="login-cancel" class="bg-transparent hover:bg-[#10141E] text-white py-2 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-white">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main content area -->
+  <main class="flex-1 ml-20 p-8 overflow-y-auto h-screen max-w-full flex flex-col">
+    <header class="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <h1 class="text-2xl font-semibold">Entertainment Web App</h1>
+      <div class="relative w-full max-w-lg">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#5A698F]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+            <circle cx="9" cy="9" r="7"></circle>
+            <line x1="16" y1="16" x2="22" y2="22"></line>
+          </svg>
+        </span>
+        <input 
+          type="search" 
+          id="search-input" 
+          placeholder="Search for movies or TV series" 
+          class="w-full bg-[#161D2F] placeholder-[#5A698F] rounded-lg py-3 pl-12 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-[#5A698F]" 
+          aria-label="Search for movies or TV series"
+          autocomplete="off"
+        />
+      </div>
+    </header>
+
+    <h2 id="page-title" class="text-xl font-semibold mb-6">Trending</h2>
+
+    <section id="content-sections" class="flex flex-col space-y-10 overflow-auto">
+    </section>
+  </main>
+
+ <script src="../JAVASCRIPT/script.js"></script>
+</body>
+</html>
